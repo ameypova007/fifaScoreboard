@@ -24,11 +24,27 @@ def save_prediction(
     home_score,
     away_score
 ):
-
-    response = (
+    print("in save prediction")
+    existing = (
         supabase
         .table("predictions")
-        .upsert(
+        .select("id")
+        .eq("user_name", user_name.strip())
+        .eq("fixture_id", fixture_id)
+        .execute()
+    )
+
+    if existing.data:
+        print("existing")
+        return {
+            "success": False,
+            "message": "🚫 Don't be greedy, mate! You've already predicted this match. One crystal ball per customer. 🔮😏"
+        }
+
+    (
+        supabase
+        .table("predictions")
+        .insert(
             {
                 "user_name": user_name.strip(),
                 "fixture_id": fixture_id,
@@ -42,7 +58,10 @@ def save_prediction(
         .execute()
     )
 
-    return response
+    return {
+        "success": True,
+        "message": "✅ Prediction saved! May the football gods be in your favor. ⚽🙏"
+    }
 
 
 def get_predictions_by_user(user_name):
