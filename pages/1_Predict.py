@@ -2,10 +2,9 @@ import streamlit as st
 
 from datetime import datetime
 from datetime import timezone
+from services.match import get_matches
 
-from services.football_api import (
-    get_tomorrow_worldcup_matches
-)
+matches = get_matches()
 
 from services.supabase_service import (
     save_prediction
@@ -21,7 +20,10 @@ if not user_name:
     st.info("Enter your name first")
     st.stop()
 
-matches = get_tomorrow_worldcup_matches()
+
+# matches = get_tomorrow_worldcup_matches()
+
+from datetime import datetime, timezone
 
 if not matches:
     st.warning(
@@ -31,27 +33,16 @@ if not matches:
 
 for match in matches:
 
-    fixture_id = (
-        match["fixture"]["id"]
-    )
+    fixture_id = match["fixture_id"]
 
-    fixture_date = (
-        match["fixture"]["date"]
-    )
+    fixture_date = match["fixture_date"]
 
-    home_team = (
-        match["teams"]["home"]["name"]
-    )
+    home_team = match["home_team"]
 
-    away_team = (
-        match["teams"]["away"]["name"]
-    )
+    away_team = match["away_team"]
 
     kickoff = datetime.fromisoformat(
-        fixture_date.replace(
-            "Z",
-            "+00:00"
-        )
+        fixture_date
     )
 
     st.divider()
@@ -69,7 +60,7 @@ for match in matches:
     col1, col2 = st.columns(2)
 
     home_score = col1.number_input(
-        home_team,
+        f"{home_team} Score",
         min_value=0,
         max_value=20,
         value=0,
@@ -77,7 +68,7 @@ for match in matches:
     )
 
     away_score = col2.number_input(
-        away_team,
+        f"{away_team} Score",
         min_value=0,
         max_value=20,
         value=0,
@@ -113,5 +104,5 @@ for match in matches:
             )
 
             st.success(
-                "Prediction Saved"
+                f"Prediction saved for {home_team} vs {away_team}"
             )

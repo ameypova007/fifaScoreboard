@@ -12,12 +12,15 @@ from supabase import create_client
 
 SUPABASE_URL = "https://lwkkrqerttstbpdfpdyv.supabase.co"
 SUPABASE_KEY = "sb_publishable_xq-AVxmfaSN51ZmBm8GDVQ_f-lDgSDx"
-API_FOOTBALL_KEY = "0045599b3b6b9df1b849c15f9ccb9c1c"
 
 supabase = create_client(
     SUPABASE_URL,
     SUPABASE_KEY
 )
+
+API_FOOTBALL_KEY = "0045599b3b6b9df1b849c15f9ccb9c1c"
+
+
 
 HEADERS = {
     "x-apisports-key": API_FOOTBALL_KEY

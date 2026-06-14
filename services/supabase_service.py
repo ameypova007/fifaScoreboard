@@ -89,3 +89,24 @@ def get_leaderboard():
     )
 
     return leaderboard
+
+def get_all_predictions():
+
+    response = (
+        supabase
+        .table("predictions")
+        .select(
+            """
+            user_name,
+            home_team,
+            away_team,
+            predicted_home_score,
+            predicted_away_score,
+            points
+            """
+        )
+        .order("user_name")
+        .execute()
+    )
+
+    return response.data

@@ -1,5 +1,7 @@
 import streamlit as st
+from services.scoring import main
 
+# main()
 st.set_page_config(
     page_title="FIFA Predictor",
     page_icon="⚽",
