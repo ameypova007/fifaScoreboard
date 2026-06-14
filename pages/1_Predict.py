@@ -37,78 +37,140 @@ if not matches:
     )
     st.stop()
 
+from datetime import datetime, timezone
+
 for match in matches:
 
     fixture_id = match["fixture_id"]
-
     fixture_date = match["fixture_date"]
-
     home_team = match["home_team"]
-
     away_team = match["away_team"]
 
     kickoff = datetime.fromisoformat(
         fixture_date
     )
 
-    st.divider()
+    now = datetime.now(timezone.utc)
 
-    st.subheader(
-        f"{home_team} vs {away_team}"
-    )
+    time_left = kickoff - now
 
-    st.caption(
-        kickoff.strftime(
-            "%d %b %Y %H:%M UTC"
-        )
-    )
+    with st.container(border=True):
 
-    col1, col2 = st.columns(2)
+        header_col1, header_col2 = st.columns([3, 1])
 
-    home_score = col1.number_input(
-        f"{home_team} Score",
-        min_value=0,
-        max_value=20,
-        value=0,
-        key=f"h_{fixture_id}"
-    )
+        with header_col1:
 
-    away_score = col2.number_input(
-        f"{away_team} Score",
-        min_value=0,
-        max_value=20,
-        value=0,
-        key=f"a_{fixture_id}"
-    )
-
-    prediction_closed = (
-        datetime.now(timezone.utc)
-        >= kickoff
-    )
-
-    if prediction_closed:
-
-        st.warning(
-            "Prediction Closed"
-        )
-
-    else:
-
-        if st.button(
-            "Save Prediction",
-            key=f"btn_{fixture_id}"
-        ):
-
-            save_prediction(
-                user_name=user_name,
-                fixture_id=fixture_id,
-                fixture_date=fixture_date,
-                home_team=home_team,
-                away_team=away_team,
-                home_score=home_score,
-                away_score=away_score
+            st.subheader(
+                f"⚽ {home_team} vs {away_team}"
             )
 
-            st.success(
-                f"Prediction saved for {home_team} vs {away_team}"
+            st.caption(
+                kickoff.strftime(
+                    "%d %b %Y %H:%M UTC"
+                )
             )
+
+        with header_col2:
+
+            if time_left.total_seconds() > 0:
+
+                days = time_left.days
+
+                hours, remainder = divmod(
+                    time_left.seconds,
+                    3600
+                )
+
+                minutes, _ = divmod(
+                    remainder,
+                    60
+                )
+
+                st.metric(
+                    "⏳ Poll Closes",
+                    f"{days}d {hours}h {minutes}m"
+                )
+
+            else:
+
+                st.metric(
+                    "⏳ Poll Closes",
+                    "🔒 Closed"
+                )
+
+        st.markdown("---")
+
+        col1, col2 = st.columns(2)
+
+        home_score = col1.number_input(
+            f"{home_team} Score",
+            min_value=0,
+            max_value=10,
+            value=0,
+            key=f"h_{fixture_id}"
+        )
+
+        away_score = col2.number_input(
+            f"{away_team} Score",
+            min_value=0,
+            max_value=10,
+            value=0,
+            key=f"a_{fixture_id}"
+        )
+
+        prediction_closed = (
+            datetime.now(timezone.utc)
+            >= kickoff
+        )
+
+        if prediction_closed:
+
+            st.error(
+                "🔒 Prediction window closed"
+            )
+
+        else:
+
+            if st.button(
+                f"🎯 Predict {home_team} vs {away_team}",
+                key=f"btn_{fixture_id}",
+                use_container_width=True
+            ):
+
+                response = save_prediction(
+                    user_name=user_name,
+                    fixture_id=fixture_id,
+                    fixture_date=fixture_date,
+                    home_team=home_team,
+                    away_team=away_team,
+                    home_score=home_score,
+                    away_score=away_score
+                )
+
+                if isinstance(response, dict):
+
+                    if response.get("success"):
+
+                        st.success(
+                            response.get(
+                                "message",
+                                "✅ Prediction saved!"
+                            )
+                        )
+
+                    else:
+
+                        st.warning(
+                            response.get(
+                                "message",
+                                "⚠️ Prediction already exists."
+                            )
+                        )
+
+                else:
+
+                    st.success(
+                        "✅ Prediction saved successfully!"
+                    )
+
+    st.write("")
