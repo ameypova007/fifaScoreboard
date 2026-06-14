@@ -12,6 +12,12 @@ from services.supabase_service import (
 
 st.title("⚽ Predict Tomorrow's Matches")
 
+st.image(
+    "https://images.unsplash.com/photo-1517466787929-bc90951d0974",
+    use_container_width=True
+)
+
+
 user_name = st.text_input(
     "Your Name"
 )

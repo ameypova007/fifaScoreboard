@@ -1,11 +1,18 @@
 import streamlit as st
 import pandas as pd
 
+st.title("👥 Peer Predictions")
+
+st.image(
+    "https://images.unsplash.com/photo-1529900748604-07564a03e7a6",
+    use_container_width=True
+)
+
+
 from services.supabase_service import (
     get_all_predictions
 )
 
-st.title("👥 Peer Predictions")
 
 predictions = get_all_predictions()
 
@@ -49,3 +56,4 @@ st.dataframe(
     ],
     use_container_width=True
 )
+

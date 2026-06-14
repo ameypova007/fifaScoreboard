@@ -2,9 +2,15 @@ import streamlit as st
 
 from services.supabase_service import (
     get_predictions_by_user
+
 )
 
 st.title("📋 My Predictions")
+
+st.image(
+    "https://images.unsplash.com/photo-1522778119026-d647f0596c20",
+    use_container_width=True
+)
 
 user_name = st.text_input(
     "Enter Your Name"
@@ -47,3 +53,6 @@ else:
         df,
         use_container_width=True
     )
+
+
+

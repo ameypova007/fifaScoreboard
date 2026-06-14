@@ -19,3 +19,8 @@ st.markdown("""
 
 Use the sidebar to navigate.
 """)
+
+st.image(
+    "https://images.unsplash.com/photo-1574629810360-7efbbe195018",
+    use_container_width=True
+)

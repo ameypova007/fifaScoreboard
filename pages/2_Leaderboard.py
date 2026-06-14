@@ -6,6 +6,11 @@ from services.supabase_service import (
 
 st.title("🏆 Leaderboard")
 
+st.image(
+    "https://images.unsplash.com/photo-1461896836934-ffe607ba8211",
+    use_container_width=True
+)
+
 leaderboard = get_leaderboard()
 
 if len(leaderboard) == 0:
@@ -25,3 +30,7 @@ else:
         leaderboard,
         use_container_width=True
     )
+
+
+
+
